@@ -80,9 +80,11 @@ a{color:var(--ac)}
 </div>
 
 <div class="box">
-<h2>Portfolio</h2>
+<h2>Portfolio və sayt</h2>
 <label for="portfolio">Portfolio linki</label><input id="portfolio" type="url" placeholder="https://…">
 <label for="portfolio_ad">Düymənin yazısı</label><input id="portfolio_ad">
+<label for="sayt">Veb sayt</label><input id="sayt" type="url" placeholder="https://…">
+<label for="sayt_ad">Sayt düyməsinin yazısı</label><input id="sayt_ad" placeholder="Veb saytımız">
 <label for="xidmetler">Xidmətlər</label><textarea id="xidmetler"></textarea>
 <div class="hint">Hər sətirə bir xidmət.</div>
 <label for="sosial">Digər sosial şəbəkələr</label><textarea id="sosial" placeholder="TikTok | https://tiktok.com/@…"></textarea>
@@ -90,7 +92,8 @@ a{color:var(--ac)}
 </div>
 
 <div class="box">
-<h2>İşlərim</h2>
+<h2>Gördüyümüz işlər</h2>
+<div class="hint" style="margin:-6px 0 8px">Kartda adın altında, ən önə çıxan hissədə görünür. Hər işə başlıq və link (Instagram post, YouTube video, sayt) əlavə edə bilərsən.</div>
 <div id="wl"></div>
 <label for="wadd">Yeni iş əlavə et (şəkil seç)</label><input id="wadd" type="file" accept="image/*" multiple>
 </div>
@@ -115,7 +118,7 @@ const OWNER=location.hostname.endsWith('.github.io')?location.hostname.split('.'
 const REPO=location.hostname.endsWith('.github.io')&&parts[0]&&!parts[0].endsWith('.html')?parts[0]:'vizit';
 const API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 let D={},sha=null,newFoto=null,works=[];
-const F=['ad','sahe','sirket','seher','status','haqqinda','reng','telefon','whatsapp','email','instagram','portfolio','portfolio_ad'];
+const F=['ad','sahe','sirket','seher','status','haqqinda','reng','telefon','whatsapp','email','instagram','portfolio','portfolio_ad','sayt','sayt_ad'];
 const st=(t,c='')=>{$('st').textContent=t;$('st').className=c};
 try{const t=localStorage.getItem('vz_tok');if(t){$('tok').value=t;$('rem').checked=true}}catch(e){}
 const hdr=()=>{const h={Accept:'application/vnd.github+json'};const t=$('tok').value.trim();if(t)h.Authorization='Bearer '+t;return h};
