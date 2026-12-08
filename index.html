@@ -246,7 +246,7 @@ $('qc').onclick=()=>$('qd').close();$('qd').addEventListener('click',e=>{if(e.ta
 const copy=async()=>{try{await navigator.clipboard.writeText(URL0);toast('Link kopyalandı')}catch(e){toast(URL0)}};
 $('cp').onclick=copy;
 $('shr').onclick=async()=>{if(navigator.share){try{await navigator.share({title:D.ad,text:D.sahe,url:URL0})}catch(e){}}else copy()};
-fetch((OKID?'p/'+OKID+'.json':'data.json')+'?t='+Date.now()).then(r=>{if(!r.ok)throw r.status;return r}).then(r=>r.json()).then(render).catch(()=>{$('ad').textContent='Məlumat yüklənmədi'});
+fetch((OKID?'p/'+OKID+'.json':'data.json')+'?t='+Date.now()).then(r=>{if(!r.ok)throw r.status;return r}).then(r=>r.json()).then(render).catch(()=>{$('ad').textContent='Bu kart hələ hazır deyil'});
 }
 </script>
 </body>
