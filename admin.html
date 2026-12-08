@@ -57,11 +57,18 @@ a{color:var(--ac)}
 
 <div class="box">
 <h2>Əsas məlumat</h2>
-<div class="row"><div class="av" id="av"></div><div style="flex:1"><label for="foto">Profil şəkli</label><input id="foto" type="file" accept="image/*"></div></div>
+<div class="row"><div class="av" id="av"></div><div style="flex:1"><label for="foto">Profil şəkli (kartın üstündə böyük görünür, şaquli portret ən yaxşısıdır)</label><input id="foto" type="file" accept="image/*"></div></div>
 <label for="ad">Ad, soyad</label><input id="ad">
 <label for="sahe">Sahə / vəzifə</label><input id="sahe">
+<label for="sirket">Şirkət / brend (istəyə bağlı)</label><input id="sirket">
+<label for="seher">Şəhər (istəyə bağlı)</label><input id="seher" placeholder="Bakı, Azərbaycan">
+<label for="status">Yuxarıdakı status yazısı</label><input id="status" placeholder="Əlaqəyə açıqdır">
 <label for="haqqinda">Qısa təqdimat</label><textarea id="haqqinda"></textarea>
 <label for="reng">Əsas rəng</label><input id="reng" type="color">
+<label for="statistika">Rəqəmlər (ən çox 3)</label><textarea id="statistika" placeholder="120+ | Layihə
+5 il | Təcrübə
+40+ | Müştəri"></textarea>
+<div class="hint">Hər sətirdə: rəqəm | yazı. Boş qalsa, kartda görünməyəcək.</div>
 </div>
 
 <div class="box">
@@ -108,7 +115,7 @@ const OWNER=location.hostname.endsWith('.github.io')?location.hostname.split('.'
 const REPO=location.hostname.endsWith('.github.io')&&parts[0]&&!parts[0].endsWith('.html')?parts[0]:'vizit';
 const API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 let D={},sha=null,newFoto=null,works=[];
-const F=['ad','sahe','haqqinda','reng','telefon','whatsapp','email','instagram','portfolio','portfolio_ad'];
+const F=['ad','sahe','sirket','seher','status','haqqinda','reng','telefon','whatsapp','email','instagram','portfolio','portfolio_ad'];
 const st=(t,c='')=>{$('st').textContent=t;$('st').className=c};
 try{const t=localStorage.getItem('vz_tok');if(t){$('tok').value=t;$('rem').checked=true}}catch(e){}
 const hdr=()=>{const h={Accept:'application/vnd.github+json'};const t=$('tok').value.trim();if(t)h.Authorization='Bearer '+t;return h};
@@ -118,6 +125,7 @@ const imgUrl=p=>p?(p.startsWith('data:')||/^https?:/.test(p)?p:`https://raw.gith
 function fill(){
   F.forEach(k=>$(k).value=D[k]||'');if(!D.reng)$('reng').value='#e63946';
   $('xidmetler').value=(D.xidmetler||[]).join('\n');
+  $('statistika').value=(D.statistika||[]).map(s=>`${s.reqem} | ${s.ad}`).join('\n');
   $('sosial').value=(D.sosial||[]).map(s=>`${s.ad} | ${s.url}`).join('\n');
   $('av').style.backgroundImage=D.foto?`url("${imgUrl(D.foto)}")`:'';
   works=(D.isler||[]).map(w=>({...w}));drawWorks();
@@ -135,7 +143,7 @@ function drawWorks(){
   });
 }
 function shrink(file,max){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok(cv.toDataURL('image/jpeg',.85))};im.onerror=no;im.src=u})}
-$('foto').onchange=async e=>{const f=e.target.files[0];if(!f)return;newFoto=await shrink(f,800);$('av').style.backgroundImage=`url("${newFoto}")`};
+$('foto').onchange=async e=>{const f=e.target.files[0];if(!f)return;newFoto=await shrink(f,1200);$('av').style.backgroundImage=`url("${newFoto}")`};
 $('wadd').onchange=async e=>{for(const f of e.target.files){works.push({data:await shrink(f,1400),basliq:'',link:''})}e.target.value='';drawWorks()};
 async function load(){
   st('Məlumat yüklənir…');
@@ -151,6 +159,7 @@ $('save').onclick=async()=>{
     const N={...D};F.forEach(k=>N[k]=$(k).value.trim());
     N.xidmetler=$('xidmetler').value.split('\n').map(s=>s.trim()).filter(Boolean);
     N.sosial=$('sosial').value.split('\n').map(s=>s.split('|')).filter(p=>p[1]).map(p=>({ad:p[0].trim(),url:p.slice(1).join('|').trim()}));
+    N.statistika=$('statistika').value.split('\n').map(s=>s.split('|')).filter(p=>p[0].trim()).slice(0,3).map(p=>({reqem:p[0].trim(),ad:(p[1]||'').trim()}));
     const ts=Date.now();
     if(newFoto){st('Profil şəkli yüklənir…');const p=`img/foto-${ts}.jpg`;await put(p,newFoto.split(',')[1],'Profil şəkli');N.foto=p;newFoto=null}
     const out=[];let k=0;

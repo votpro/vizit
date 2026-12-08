@@ -4,89 +4,185 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vizit kartı</title>
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#0b0c10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ac:#e63946;--bg:#0f1115;--card:#181b21;--ink:#f3f4f6;--mut:#9aa3ae;--line:#262a32}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-.wrap{max-width:520px;margin:0 auto;padding:0 18px calc(40px + env(safe-area-inset-bottom))}
-.hero{position:relative;padding:calc(48px + env(safe-area-inset-top)) 18px 26px;text-align:center;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-40% -20% 30%;background:radial-gradient(closest-side,var(--ac),transparent);opacity:.35;filter:blur(20px);z-index:-1}
-.ph{width:132px;height:132px;border-radius:50%;margin:0 auto 18px;background:var(--card) center/cover;border:3px solid var(--ac);box-shadow:0 12px 40px rgb(0 0 0/.5);display:grid;place-items:center;font:800 44px Montserrat,sans-serif;color:var(--mut)}
-h1{font:800 clamp(28px,8vw,38px)/1.08 Montserrat,sans-serif;margin:0 0 6px;text-wrap:balance}
-.sahe{color:var(--ac);font:700 15px/1.3 Montserrat,sans-serif;margin:0 0 12px}
-.hq{color:var(--mut);margin:0 auto;max-width:40ch}
-.btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 12px}
-.b{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:12px;font-weight:600}
-.b svg{width:24px;height:24px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:16px;font:700 16px Montserrat,sans-serif;text-decoration:none;margin-top:10px;border:0;width:100%;cursor:pointer}
-.pri{background:var(--ac);color:#fff}
-.sec{background:transparent;color:var(--ink);border:2px solid var(--ac)}
-h2{font:700 18px Montserrat,sans-serif;margin:34px 0 12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
-.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.w{display:block;border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none;border:1px solid var(--line)}
-.w img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-.w span{display:block;padding:8px 10px;font-size:13px;font-weight:600}
-.soc{display:flex;flex-wrap:wrap;gap:8px}
-.soc a{padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
-footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
-.b:focus-visible,.big:focus-visible,.w:focus-visible,.soc a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+:root{--ac:#e63946;--bg:#0b0c10;--s1:#14161c;--s2:#1b1e26;--ink:#f5f6f8;--mut:#9ba3af;--line:rgb(255 255 255/.08);--r:22px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.app{max-width:480px;margin:0 auto;position:relative;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+
+/* hero: full-bleed portrait fading into the page */
+.hero{position:relative;height:min(78vh,620px);min-height:460px;overflow:hidden;isolation:isolate}
+.cover{position:absolute;inset:0;background:var(--s1) center 20%/cover no-repeat;transform:scale(1.04);z-index:-2}
+.cover.none{background:radial-gradient(120% 80% at 20% 10%,var(--ac),transparent 60%),radial-gradient(90% 70% at 90% 30%,color-mix(in srgb,var(--ac) 50%,#3b82f6),transparent 60%),var(--s1)}
+.ini{position:absolute;inset:0;display:grid;place-items:center;font:800 120px/1 "Inter Tight",sans-serif;color:rgb(255 255 255/.14);z-index:-1;padding-bottom:120px}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(11 12 16/.35) 0%,transparent 22%,transparent 45%,rgb(11 12 16/.85) 75%,var(--bg) 100%);z-index:-1}
+.top{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;background:rgb(0 0 0/.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgb(255 255 255/.14);font-size:13px;font-weight:600}
+.dotlive{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgb(52 211 153/.2)}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgb(0 0 0/.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgb(255 255 255/.14);color:#fff;cursor:pointer;padding:0}
+.id{position:absolute;left:22px;right:22px;bottom:22px}
+h1{font:800 clamp(34px,10vw,46px)/1.02 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.badge{display:inline-block;width:22px;height:22px;vertical-align:4px;margin-left:6px}
+.role{font-size:17px;font-weight:500;color:#e6e8ec;margin:0}
+.role b{color:var(--ac);font-weight:600}
+.loc{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px;margin-top:8px}
+
+.sec{padding:0 18px}
+.acts{display:grid;gap:10px;margin-top:8px}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;height:78px;border-radius:18px;background:var(--s1);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--mut);transition:transform .15s,background .15s}
+.act:active{transform:scale(.96);background:var(--s2)}
+.act svg{width:24px;height:24px;color:var(--ink)}
+.about{margin:22px 0 0;font-size:16.5px;color:#d5d9df}
+.stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);overflow:hidden}
+.stat{padding:16px 10px;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font:800 26px/1.1 "Inter Tight",sans-serif;color:var(--ink)}
+.stat span{font-size:12.5px;color:var(--mut)}
+h2{font:700 20px/1.2 "Inter Tight",sans-serif;margin:36px 0 14px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font:500 13px Inter,sans-serif;color:var(--mut)}
+
+.feat{display:flex;align-items:center;gap:14px;margin-top:22px;padding:18px;border-radius:var(--r);background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 60%,#000));color:#fff;box-shadow:0 18px 40px -18px var(--ac)}
+.feat .fi{width:46px;height:46px;border-radius:14px;background:rgb(255 255 255/.18);display:grid;place-items:center;flex:none}
+.feat b{display:block;font:700 17px/1.2 "Inter Tight",sans-serif}
+.feat span{font-size:13px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.feat .ar{margin-left:auto;flex:none}
+
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.wk{flex:0 0 78%;scroll-snap-align:start;border-radius:var(--r);overflow:hidden;position:relative;background:var(--s1);border:1px solid var(--line);cursor:pointer;padding:0;color:inherit;text-align:left;font:inherit}
+.wk img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.wk .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgb(0 0 0/.8));font-weight:600;font-size:15px}
+.wk.one{flex-basis:100%}
+
+.svc{border-radius:var(--r);background:var(--s1);border:1px solid var(--line);overflow:hidden}
+.svc div{display:flex;align-items:center;gap:14px;padding:15px 16px;font-weight:500}
+.svc div+div{border-top:1px solid var(--line)}
+.svc i{width:10px;height:10px;border-radius:3px;background:var(--ac);transform:rotate(45deg);flex:none}
+
+.links{display:grid;gap:10px}
+.lk{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--s1);border:1px solid var(--line);font-weight:600;min-height:56px}
+.lk .li{width:34px;height:34px;border-radius:10px;background:var(--s2);display:grid;place-items:center;flex:none;font:800 14px "Inter Tight",sans-serif;color:var(--ac)}
+.lk svg.ar{margin-left:auto;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:40px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}
+.bar .in{max-width:448px;margin:0 auto;display:flex;gap:10px}
+.save{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:18px;background:var(--ink);color:#0b0c10;font:700 16px "Inter Tight",sans-serif;box-shadow:0 10px 30px rgb(0 0 0/.5)}
+.sq{width:58px;height:58px;border-radius:18px;background:var(--s2);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);cursor:pointer;padding:0;flex:none}
+
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:100vw;max-height:100vh}
+dialog::backdrop{background:rgb(0 0 0/.75);backdrop-filter:blur(6px)}
+.qrbox{width:min(340px,88vw);background:var(--s1);border:1px solid var(--line);border-radius:28px;padding:26px;text-align:center}
+.qrbox #qr{background:#fff;border-radius:18px;padding:16px;display:inline-block;margin:14px 0}
+.qrbox #qr img,.qrbox #qr canvas{display:block;width:220px!important;height:220px!important}
+.qrbox h3{font:700 20px "Inter Tight",sans-serif;margin:0}
+.qrbox p{color:var(--mut);font-size:14px;margin:0 0 16px}
+.btn2{height:48px;padding:0 20px;border-radius:14px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;margin:4px}
+#lb img{display:block;max-width:94vw;max-height:84vh;border-radius:16px}
+#lb .lbc{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px}
+#lb .go{display:block;text-align:center;margin-top:12px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#0b0c10;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;transition:.25s;z-index:9;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 .hide{display:none!important}
-@media(prefers-reduced-motion:no-preference){.hero>*{animation:up .6s both}.hero>*:nth-child(2){animation-delay:.06s}.hero>*:nth-child(3){animation-delay:.12s}.hero>*:nth-child(4){animation-delay:.18s}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.cover{animation:zoom 1.4s cubic-bezier(.2,.7,.2,1) both}.id>*,.acts,.about{animation:up .7s cubic-bezier(.2,.7,.2,1) both}.id>*:nth-child(2){animation-delay:.08s}.id>*:nth-child(3){animation-delay:.14s}.acts{animation-delay:.2s}.about{animation-delay:.26s}@keyframes zoom{from{transform:scale(1.14)}}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+@media(min-width:520px){.app{margin-top:24px;border-radius:32px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 40px 80px -30px rgb(0 0 0/.8)}body{background:radial-gradient(60% 50% at 50% 0%,color-mix(in srgb,var(--ac) 18%,var(--bg)),var(--bg))}}
 </style>
 </head>
 <body>
+<div class="app">
 <header class="hero">
-<div class="ph" id="ph"></div>
-<h1 id="ad">Yüklənir…</h1>
-<p class="sahe" id="sahe"></p>
-<p class="hq" id="hq"></p>
+  <div class="cover none" id="cover"></div><div class="ini" id="ini"></div>
+  <div class="top"><span class="pill"><span class="dotlive"></span><span id="avail">Əlaqəyə açıqdır</span></span>
+  <button class="ib" id="shr" aria-label="Paylaş"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"/></svg></button></div>
+  <div class="id">
+    <h1><span id="ad">Yüklənir…</span><svg class="badge" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--ac)" d="M12 1l2.6 2.2 3.4-.4.9 3.3 3 1.7-1.2 3.2 1.2 3.2-3 1.7-.9 3.3-3.4-.4L12 23l-2.6-2.2-3.4.4-.9-3.3-3-1.7L3.3 13 2.1 9.8l3-1.7.9-3.3 3.4.4z"/><path d="m8 12.3 2.6 2.6L16.2 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+    <p class="role" id="role"></p>
+    <div class="loc hide" id="loc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span></span></div>
+  </div>
 </header>
-<main class="wrap">
-<nav class="btns" id="btns"></nav>
-<a class="big pri hide" id="pf" target="_blank" rel="noopener"></a>
-<a class="big sec" id="vcf" href="#">Kontaktı yadda saxla</a>
-<section id="xs"><h2>Xidmətlər</h2><div class="chips" id="xid"></div></section>
-<section id="is"><h2>İşlərim</h2><div class="works" id="works"></div></section>
-<section id="ss"><h2>Sosial şəbəkələr</h2><div class="soc" id="soc"></div></section>
-<footer id="ft"></footer>
+
+<main class="sec">
+  <nav class="acts" id="acts"></nav>
+  <p class="about" id="about"></p>
+  <div class="stats hide" id="stats"></div>
+  <a class="feat hide" id="feat" target="_blank" rel="noopener"><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span style="min-width:0"><b id="fb"></b><span id="fu"></span></span><svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <section id="wsec" class="hide"><h2>Seçilmiş işlər <small id="wn"></small></h2><div class="rail" id="rail"></div></section>
+  <section id="ssec" class="hide"><h2>Xidmətlər</h2><div class="svc" id="svc"></div></section>
+  <section id="lsec" class="hide"><h2>Linklər</h2><div class="links" id="links"></div></section>
+  <footer id="ft"></footer>
 </main>
+</div>
+
+<div class="bar"><div class="in">
+  <a class="save" id="vcf" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Kontaktı yadda saxla</a>
+  <button class="sq" id="qrb" aria-label="QR kod"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 18v3"/></svg></button>
+</div></div>
+
+<dialog id="qd"><div class="qrbox"><h3>Kartımı paylaş</h3><div id="qr"></div><p>Qarşı tərəf kameranı bu koda tutsun</p><button class="btn2" id="cp">Linki kopyala</button><button class="btn2" id="qc">Bağla</button></div></dialog>
+<dialog id="lb"><button class="ib lbc" id="lbx" aria-label="Bağla"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><img id="lbi" alt=""><a class="go hide" id="lbl" target="_blank" rel="noopener">Layihəyə bax →</a></dialog>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^(https?:|tel:|mailto:|img\/)/i.test(u||'')?u:'';
-const I={tel:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
-wa:'<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/>',
-em:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
-ig:'<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>'};
 const digits=s=>String(s||'').replace(/[^\d+]/g,'');
-fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
-  document.documentElement.style.setProperty('--ac',d.reng||'#e63946');
-  document.title=d.ad||'Vizit kartı';
-  $('ad').textContent=d.ad||'';$('sahe').textContent=d.sahe||'';$('hq').textContent=d.haqqinda||'';
-  const f=safe(d.foto);
-  if(f)$('ph').style.backgroundImage=`url("${f}")`;else $('ph').textContent=(d.ad||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
-  const ig=(d.instagram||'').replace(/^@/,'');
-  const igUrl=ig?(/^https?:/.test(ig)?ig:'https://instagram.com/'+ig):'';
-  const B=[[d.telefon&&'tel:'+digits(d.telefon),'Zəng','tel'],[d.whatsapp&&'https://wa.me/'+digits(d.whatsapp).replace('+',''),'WhatsApp','wa'],[d.email&&'mailto:'+d.email,'E-poçt','em'],[igUrl,'Instagram','ig']].filter(b=>b[0]);
-  $('btns').innerHTML=B.map(b=>`<a class="b" href="${esc(b[0])}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">${I[b[2]]}</svg>${b[1]}</a>`).join('');
-  $('btns').style.gridTemplateColumns=`repeat(${Math.max(B.length,1)},minmax(0,1fr))`;
-  if(!B.length)$('btns').classList.add('hide');
-  if(safe(d.portfolio)){$('pf').href=d.portfolio;$('pf').textContent=d.portfolio_ad||'Portfolionu gör';$('pf').classList.remove('hide')}
-  const X=(d.xidmetler||[]).filter(Boolean);$('xid').innerHTML=X.map(x=>`<span>${esc(x)}</span>`).join('');$('xs').classList.toggle('hide',!X.length);
+const URL0=location.href.split(/[?#]/)[0];
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I={tel:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+wa:'<path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>',
+em:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/>',
+ig:'<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".8" fill="currentColor"/>'};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+let D={};
+function render(d){
+  D=d;const r=document.documentElement;r.style.setProperty('--ac',d.reng||'#e63946');
+  document.title=(d.ad||'Vizit kartı')+(d.sahe?' · '+d.sahe:'');
+  $('ad').textContent=d.ad||'';
+  $('role').innerHTML=esc(d.sahe||'')+(d.sirket?` · <b>${esc(d.sirket)}</b>`:'');
+  if(d.seher){$('loc').querySelector('span').textContent=d.seher;$('loc').classList.remove('hide')}else $('loc').classList.add('hide');
+  if(d.status)$('avail').textContent=d.status;
+  const f=safe(d.foto),cv=$('cover');
+  if(f){cv.style.backgroundImage=`url("${f}")`;cv.classList.remove('none');$('ini').textContent=''}
+  else{cv.style.backgroundImage='';cv.classList.add('none');$('ini').textContent=(d.ad||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()}
+  const ig=(d.instagram||'').trim().replace(/^@/,''),igU=ig?(/^https?:/.test(ig)?ig:'https://instagram.com/'+ig):'';
+  const A=[[d.telefon&&'tel:'+digits(d.telefon),'Zəng','tel'],[d.whatsapp&&'https://wa.me/'+digits(d.whatsapp).replace('+',''),'WhatsApp','wa'],[d.email&&'mailto:'+d.email,'E-poçt','em'],[igU,'Instagram','ig']].filter(a=>a[0]);
+  $('acts').innerHTML=A.map(a=>`<a class="act" href="${esc(a[0])}"${a[2]=='tel'||a[2]=='em'?'':' target="_blank" rel="noopener"'}>${ic(I[a[2]])}${a[1]}</a>`).join('');
+  $('acts').style.gridTemplateColumns=`repeat(${A.length||1},minmax(0,1fr))`;$('acts').classList.toggle('hide',!A.length);
+  $('about').textContent=d.haqqinda||'';
+  const S=(d.statistika||[]).filter(s=>s.reqem);
+  $('stats').innerHTML=S.slice(0,3).map(s=>`<div class="stat"><b>${esc(s.reqem)}</b><span>${esc(s.ad)}</span></div>`).join('');$('stats').classList.toggle('hide',!S.length);
+  if(safe(d.portfolio)){$('feat').href=d.portfolio;$('fb').textContent=d.portfolio_ad||'Portfolionu gör';$('fu').textContent=d.portfolio.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');$('feat').classList.remove('hide')}else $('feat').classList.add('hide');
   const W=(d.isler||[]).filter(w=>safe(w.sekil));
-  $('works').innerHTML=W.map(w=>{const l=safe(w.link);return`<${l?'a':'div'} class="w"${l?` href="${esc(l)}" target="_blank" rel="noopener"`:''}><img src="${esc(w.sekil)}" alt="${esc(w.basliq)}" loading="lazy">${w.basliq?`<span>${esc(w.basliq)}</span>`:''}</${l?'a':'div'}>`}).join('');
-  $('is').classList.toggle('hide',!W.length);
-  const S=(d.sosial||[]).filter(s=>safe(s.url));$('soc').innerHTML=S.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.ad||s.url)}</a>`).join('');$('ss').classList.toggle('hide',!S.length);
+  $('rail').innerHTML=W.map((w,i)=>`<button class="wk${W.length==1?' one':''}" data-i="${i}"><img src="${esc(w.sekil)}" alt="${esc(w.basliq)}" loading="lazy">${w.basliq?`<span class="cap">${esc(w.basliq)}</span>`:''}</button>`).join('');
+  $('wn').textContent=W.length>1?W.length+' iş':'';$('wsec').classList.toggle('hide',!W.length);$('rail')._w=W;
+  const X=(d.xidmetler||[]).filter(Boolean);$('svc').innerHTML=X.map(x=>`<div><i></i>${esc(x)}</div>`).join('');$('ssec').classList.toggle('hide',!X.length);
+  const L=(d.sosial||[]).filter(s=>safe(s.url));
+  $('links').innerHTML=L.map(s=>`<a class="lk" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="li">${esc((s.ad||'?')[0].toUpperCase())}</span>${esc(s.ad||s.url)}<svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`).join('');$('lsec').classList.toggle('hide',!L.length);
   $('ft').textContent='© '+new Date().getFullYear()+' '+(d.ad||'');
-  const v=['BEGIN:VCARD','VERSION:3.0','FN:'+(d.ad||''),'N:'+(d.ad||'').split(' ').reverse().join(';')+';;;',d.sahe&&'TITLE:'+d.sahe,d.telefon&&'TEL;TYPE=CELL:'+digits(d.telefon),d.email&&'EMAIL:'+d.email,d.portfolio&&'URL:'+d.portfolio,'URL:'+location.href.split('?')[0],'END:VCARD'].filter(Boolean).join('\r\n');
-  const a=$('vcf');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download=(d.ad||'kontakt').replace(/\s+/g,'_')+'.vcf';
-}).catch(()=>{$('ad').textContent='Məlumat yüklənmədi'});
+  const n=(d.ad||'').trim().split(/\s+/);
+  const v=['BEGIN:VCARD','VERSION:3.0','FN:'+(d.ad||''),'N:'+(n.length>1?n.slice(-1)[0]+';'+n.slice(0,-1).join(' '):n[0]||'')+';;;',d.sirket&&'ORG:'+d.sirket,d.sahe&&'TITLE:'+d.sahe,d.telefon&&'TEL;TYPE=CELL:'+digits(d.telefon),d.email&&'EMAIL:'+d.email,d.portfolio&&'URL:'+d.portfolio,'URL:'+URL0,d.seher&&'ADR:;;;'+d.seher+';;;','END:VCARD'].filter(Boolean).join('\r\n');
+  const a=$('vcf');if(a._u)URL.revokeObjectURL(a._u);a._u=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.href=a._u;a.download=(d.ad||'kontakt').replace(/\s+/g,'_')+'.vcf';
+}
+window.__render=render;
+$('rail').addEventListener('click',e=>{const b=e.target.closest('.wk');if(!b)return;const w=$('rail')._w[b.dataset.i];$('lbi').src=w.sekil;$('lbi').alt=w.basliq||'';const l=safe(w.link);$('lbl').classList.toggle('hide',!l);if(l)$('lbl').href=l;$('lb').showModal()});
+$('lbx').onclick=()=>$('lb').close();$('lb').addEventListener('click',e=>{if(e.target.id=='lb')$('lb').close()});
+let qrDone=0;
+$('qrb').onclick=()=>{if(!qrDone&&window.QRCode){new QRCode($('qr'),{text:URL0,width:440,height:440,correctLevel:QRCode.CorrectLevel.M});qrDone=1}$('qd').showModal()};
+$('qc').onclick=()=>$('qd').close();$('qd').addEventListener('click',e=>{if(e.target.id=='qd')$('qd').close()});
+const copy=async()=>{try{await navigator.clipboard.writeText(URL0);toast('Link kopyalandı')}catch(e){toast(URL0)}};
+$('cp').onclick=copy;
+$('shr').onclick=async()=>{if(navigator.share){try{await navigator.share({title:D.ad,text:D.sahe,url:URL0})}catch(e){}}else copy()};
+fetch('data.json?t='+Date.now()).then(r=>r.json()).then(render).catch(()=>{$('ad').textContent='Məlumat yüklənmədi'});
 }
 </script>
 </body>
