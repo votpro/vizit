@@ -38,6 +38,7 @@ h1{font:800 clamp(34px,10vw,46px)/1.02 "Inter Tight",sans-serif;letter-spacing:-
 .act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;height:78px;border-radius:18px;background:var(--s1);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--mut);transition:transform .15s,background .15s}
 .act:active{transform:scale(.96);background:var(--s2)}
 .act svg{width:24px;height:24px;color:var(--ink)}
+.acts.five{gap:7px}.acts.five .act{font-size:11px;border-radius:16px;height:74px}.acts.five .act svg{width:22px;height:22px}
 .about{margin:26px 0 0;font-size:16.5px;color:#d5d9df}
 .stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);overflow:hidden}
 .stat{padding:16px 10px;text-align:center}
@@ -152,6 +153,52 @@ h2 small{color:var(--ac)}
 .toast{background:var(--gold);color:#140f06}
 footer{font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.04em}
 @media(min-width:520px){.app{box-shadow:0 0 0 1px var(--hair),0 50px 100px -40px rgb(0 0 0/.9)}body{background:radial-gradient(60% 50% at 50% 0%,color-mix(in srgb,var(--ac) 12%,var(--bg)),var(--bg))}}
+
+/* ---- editor + PIN ---- */
+.tr{display:flex;gap:8px}
+.ed{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}
+.ed.on{display:block}
+.ed .wrap{max-width:520px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(120px + env(safe-area-inset-bottom))}
+.ed .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ed h3{font:600 32px/1.1 "Cormorant Garamond",serif;margin:0;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ed .sub{color:var(--mut);font-size:14px;margin:0 0 18px}
+.fs{border:1px solid var(--hair);border-radius:20px;padding:16px;margin:0 0 14px;background:linear-gradient(180deg,rgb(255 255 255/.04),rgb(255 255 255/.01))}
+.fs legend{font:600 20px "Cormorant Garamond",serif;color:var(--g1);padding:0 6px}
+.ed label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 5px}
+.ed input,.ed textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#0a0a0d;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:46px}
+.ed textarea{min-height:92px;resize:vertical}
+.ed input:focus,.ed textarea:focus{outline:2px solid var(--ac);border-color:transparent}
+.ed input[type=color]{width:70px;padding:4px}
+.ed .hint{font-size:12.5px;color:var(--mut);margin-top:5px}
+.av{width:96px;height:96px;border-radius:50%;background:#0a0a0d center/cover;border:1px solid var(--hair);flex:none;display:grid;place-items:center;color:var(--mut);font-size:12px;text-align:center}
+.prow{display:flex;gap:14px;align-items:center}
+.up{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--hair);color:var(--g1);font-weight:600;cursor:pointer;position:relative;overflow:hidden}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.wl .wi{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.wl .wi:first-child{border-top:0}
+.wl img{width:76px;height:96px;object-fit:cover;border-radius:10px}
+.wl input{margin-bottom:6px}
+.dl{background:none;border:1px solid #5a2a2a;color:#ff9b9b;border-radius:10px;height:36px;padding:0 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.ebar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);z-index:31}
+.ebar .in{max-width:488px;margin:0 auto}
+.ebar p{margin:0 0 8px;font-size:14px;color:var(--mut);text-align:center;min-height:1em}
+.ebar p.er{color:#ff9b9b}.ebar p.ok{color:#9be3b5}
+.ebar .save{width:100%;border:0;cursor:pointer}
+.save:disabled{opacity:.6}
+.pinbox{width:min(360px,90vw);background:var(--s1);border:1px solid var(--hair);border-radius:28px;padding:26px 22px;text-align:center}
+.pinbox h3{font:600 28px "Cormorant Garamond",serif;margin:6px 0 4px}
+.pinbox p{color:var(--mut);font-size:14px;margin:0 0 16px}
+.pinbox input{width:100%;height:60px;text-align:center;font:600 28px Inter,sans-serif;letter-spacing:.4em;color:var(--ink);background:#0a0a0d;border:1px solid var(--hair);border-radius:16px}
+.pinbox input:focus{outline:2px solid var(--ac)}
+.pinbox .er{color:#ff9b9b;font-size:14px;min-height:1.4em;margin:10px 0 6px}
+.pinbox .save{width:100%;border:0;cursor:pointer;margin-top:4px}
+.lockic{width:52px;height:52px;border-radius:50%;margin:0 auto;display:grid;place-items:center;border:1px solid var(--hair);color:var(--g1)}
+.empty{text-align:center;padding:30px 0 10px}
+.ed label.up{display:inline-flex;margin:0;color:var(--g1);font-size:14px}
+body.unc .badge,body.unc .orn,body.unc .ini{display:none}
+body.unc .dotlive{background:var(--mut);box-shadow:none}
+.empty p{color:var(--mut);margin:0 0 18px}
+.empty .save{display:inline-flex;padding:0 26px;border:0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -159,7 +206,8 @@ footer{font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.04e
 <header class="hero">
   <div class="cover none" id="cover"></div><div class="ini" id="ini"></div>
   <div class="top"><span class="pill"><span class="dotlive"></span><span id="avail">Əlaqəyə açıqdır</span></span>
-  <button class="ib" id="shr" aria-label="Paylaş"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"/></svg></button></div>
+  <span class="tr"><button class="ib" id="edb" aria-label="Redaktə et"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+  <button class="ib" id="shr" aria-label="Paylaş"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"/></svg></button></span></div>
   <div class="id">
     <h1><span id="ad">Yüklənir…</span><svg class="badge" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--ac)" d="M12 1l2.6 2.2 3.4-.4.9 3.3 3 1.7-1.2 3.2 1.2 3.2-3 1.7-.9 3.3-3.4-.4L12 23l-2.6-2.2-3.4.4-.9-3.3-3-1.7L3.3 13 2.1 9.8l3-1.7.9-3.3 3.4.4z"/><path d="m8 12.3 2.6 2.6L16.2 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
     <div class="orn"><i></i></div>
@@ -169,6 +217,7 @@ footer{font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.04e
 </header>
 
 <main class="sec">
+  <div class="empty hide" id="empty"><p>Bu kart hələ aktivləşdirilməyib. Kart sənindirsə, məlumatlarını yaz və özünə gizli kod təyin et.</p><button class="save" id="act0">Kartı aktivləşdir</button></div>
   <nav class="acts" id="acts"></nav>
   <section id="wsec" class="hide"><h2>Gördüyümüz işlər <small id="wn"></small></h2><div class="rail" id="rail"></div></section>
   <p class="about" id="about"></p>
@@ -188,6 +237,53 @@ footer{font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.04e
 
 <dialog id="qd"><div class="qrbox"><h3>Kartımı paylaş</h3><div id="qr"></div><p>Qarşı tərəf kameranı bu koda tutsun</p><button class="btn2" id="cp">Linki kopyala</button><button class="btn2" id="qc">Bağla</button></div></dialog>
 <dialog id="lb"><button class="ib lbc" id="lbx" aria-label="Bağla"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><img id="lbi" alt=""><a class="go hide" id="lbl" target="_blank" rel="noopener">Layihəyə bax →</a></dialog>
+
+<dialog id="pd"><form class="pinbox" id="pf2"><div class="lockic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Kodu daxil et</h3><p>Dəyişiklik üçün kartın gizli kodunu yaz</p><input id="pin" type="password" inputmode="numeric" pattern="\d*" maxlength="8" autocomplete="off" aria-label="Kod"><div class="er" id="per"></div><button class="save" id="pok" type="submit">Davam et</button><button class="btn2" type="button" id="pcl" style="width:100%;margin:8px 0 0">Ləğv et</button></form></dialog>
+
+<div class="ed" id="ed" role="dialog" aria-modal="true" aria-labelledby="edh"><div class="wrap">
+<div class="hd"><h3 id="edh">Kartını doldur</h3><button class="ib" id="edx" aria-label="Bağla"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<p class="sub" id="eds"></p>
+<fieldset class="fs"><legend>Şəkil və ad</legend>
+<div class="prow"><div class="av" id="eav">Şəkil yoxdur</div><div><label class="up">Şəkil seç<input type="file" id="efoto" accept="image/*"></label><div class="hint">Şaquli portret ən yaxşı görünür</div></div></div>
+<label for="e_ad">Ad, soyad</label><input id="e_ad" maxlength="80">
+<label for="e_sahe">Sahə / vəzifə</label><input id="e_sahe" maxlength="120" placeholder="Videoqraf və SMM mütəxəssisi">
+<label for="e_sirket">Şirkət / brend</label><input id="e_sirket" maxlength="80">
+<label for="e_seher">Şəhər</label><input id="e_seher" maxlength="80" placeholder="Bakı, Azərbaycan">
+<label for="e_haqqinda">Özün haqqında qısa</label><textarea id="e_haqqinda" maxlength="600"></textarea>
+<label for="e_status">Status yazısı</label><input id="e_status" maxlength="40" placeholder="Əlaqəyə açıqdır">
+<label for="e_reng">Əsas rəng</label><input id="e_reng" type="color">
+</fieldset>
+<fieldset class="fs"><legend>Əlaqə</legend>
+<label for="e_telefon">Telefon</label><input id="e_telefon" inputmode="tel" placeholder="+994 50 000 00 00">
+<label for="e_whatsapp">WhatsApp</label><input id="e_whatsapp" inputmode="tel" placeholder="+994 50 000 00 00">
+<label for="e_wa_mesaj">WhatsApp-da hazır mesaj</label><input id="e_wa_mesaj" maxlength="200" placeholder="Salam! Vizit kartınızdan yazıram.">
+<div class="hint">Adam WhatsApp düyməsinə basanda söhbət bu mesajla açılır, o da sadəcə "Göndər" basır.</div>
+<label for="e_email">E-poçt</label><input id="e_email" type="email">
+<label for="e_instagram">Instagram</label><input id="e_instagram" placeholder="istifadəçi adı və ya link">
+<label for="e_tiktok">TikTok</label><input id="e_tiktok" placeholder="@istifadəçi adı və ya link">
+</fieldset>
+<fieldset class="fs"><legend>Sosial media və linklər</legend>
+<label for="e_portfolio">Portfolio linki</label><input id="e_portfolio" type="url" placeholder="https://…">
+<label for="e_portfolio_ad">Portfolio düyməsinin yazısı</label><input id="e_portfolio_ad" placeholder="Portfolionu gör">
+<label for="e_sayt">Veb sayt</label><input id="e_sayt" type="url" placeholder="https://…">
+<label for="e_sayt_ad">Sayt düyməsinin yazısı</label><input id="e_sayt_ad" placeholder="Veb saytımız">
+<label for="e_sosial">Digər sosial şəbəkələr</label><textarea id="e_sosial" placeholder="YouTube | https://youtube.com/@ad&#10;Facebook | https://facebook.com/ad"></textarea><div class="hint">Hər sətirdə: Ad | link</div>
+</fieldset>
+<fieldset class="fs"><legend>Gördüyümüz işlər</legend>
+<div class="wl" id="ewl"></div>
+<label class="up" style="margin-top:8px">+ İş şəkli əlavə et<input type="file" id="ewadd" accept="image/*" multiple></label>
+</fieldset>
+<fieldset class="fs"><legend>Xidmətlər və rəqəmlər</legend>
+<label for="e_xid">Xidmətlər</label><textarea id="e_xid" placeholder="Reklam çəkilişi&#10;Reels montajı"></textarea><div class="hint">Hər sətirə bir xidmət</div>
+<label for="e_stat">Rəqəmlər (ən çox 3)</label><textarea id="e_stat" placeholder="120+ | Layihə&#10;5 il | Təcrübə"></textarea><div class="hint">Hər sətirdə: rəqəm | yazı</div>
+</fieldset>
+<fieldset class="fs"><legend id="kleg">Gizli kod</legend>
+<div class="hint" id="khint" style="margin-top:0"></div>
+<label for="e_np">Kod (4–8 rəqəm)</label><input id="e_np" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password">
+<label for="e_np2">Kodu təkrar yaz</label><input id="e_np2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password">
+</fieldset>
+</div></div>
+<div class="ebar hide" id="ebar"><div class="in"><p id="est"></p><button class="save" id="esv">Yadda saxla</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
@@ -204,6 +300,7 @@ const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const I={tel:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
 wa:'<path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>',
 em:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/>',
+tt:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.7"/>',
 ig:'<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".8" fill="currentColor"/>'};
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
 let D={};
@@ -218,9 +315,10 @@ function render(d){
   if(f){cv.style.backgroundImage=`url("${f}")`;cv.classList.remove('none');$('ini').textContent=''}
   else{cv.style.backgroundImage='';cv.classList.add('none');$('ini').textContent=(d.ad||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()}
   const ig=(d.instagram||'').trim().replace(/^@/,''),igU=ig?(/^https?:/.test(ig)?ig:'https://instagram.com/'+ig):'';
-  const A=[[d.telefon&&'tel:'+digits(d.telefon),'Zəng','tel'],[d.whatsapp&&'https://wa.me/'+digits(d.whatsapp).replace('+',''),'WhatsApp','wa'],[d.email&&'mailto:'+d.email,'E-poçt','em'],[igU,'Instagram','ig']].filter(a=>a[0]);
+  const tt=(d.tiktok||'').trim().replace(/^@/,''),ttU=tt?(/^https?:/.test(tt)?tt:'https://www.tiktok.com/@'+tt):'';
+  const A=[[d.telefon&&'tel:'+digits(d.telefon),'Zəng','tel'],[d.whatsapp&&'https://wa.me/'+digits(d.whatsapp).replace('+','')+'?text='+encodeURIComponent(d.wa_mesaj||'Salam! Vizit kartınızdan yazıram.'),'WhatsApp','wa'],[d.email&&'mailto:'+d.email,'E-poçt','em'],[igU,'Instagram','ig'],[ttU,'TikTok','tt']].filter(a=>a[0]);
   $('acts').innerHTML=A.map(a=>`<a class="act" href="${esc(a[0])}"${a[2]=='tel'||a[2]=='em'?'':' target="_blank" rel="noopener"'}>${ic(I[a[2]])}${a[1]}</a>`).join('');
-  $('acts').style.gridTemplateColumns=`repeat(${A.length||1},minmax(0,1fr))`;$('acts').classList.toggle('hide',!A.length);
+  $('acts').style.gridTemplateColumns=`repeat(${A.length||1},minmax(0,1fr))`;$('acts').classList.toggle('five',A.length>4);$('acts').classList.toggle('hide',!A.length);
   $('about').textContent=d.haqqinda||'';
   const S=(d.statistika||[]).filter(s=>s.reqem);
   $('stats').innerHTML=S.slice(0,3).map(s=>`<div class="stat"><b>${esc(s.reqem)}</b><span>${esc(s.ad)}</span></div>`).join('');$('stats').classList.toggle('hide',!S.length);
@@ -246,7 +344,70 @@ $('qc').onclick=()=>$('qd').close();$('qd').addEventListener('click',e=>{if(e.ta
 const copy=async()=>{try{await navigator.clipboard.writeText(URL0);toast('Link kopyalandı')}catch(e){toast(URL0)}};
 $('cp').onclick=copy;
 $('shr').onclick=async()=>{if(navigator.share){try{await navigator.share({title:D.ad,text:D.sahe,url:URL0})}catch(e){}}else copy()};
-fetch((OKID?'p/'+OKID+'.json':'data.json')+'?t='+Date.now()).then(r=>{if(!r.ok)throw r.status;return r}).then(r=>r.json()).then(render).catch(()=>{$('ad').textContent='Bu kart hələ hazır deyil'});
+
+const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:8787':'__API__';
+const ID=(OKID||'esas').toLowerCase();
+let claimed=false,PIN='',eFoto=null,eWorks=[];
+const EF=['ad','sahe','sirket','seher','haqqinda','status','telefon','whatsapp','wa_mesaj','email','instagram','tiktok','portfolio','portfolio_ad','sayt','sayt_ad'];
+function setEmpty(on){document.body.classList.toggle('unc',on);$('empty').classList.toggle('hide',!on);document.querySelector('.bar').classList.toggle('hide',on);$('acts').classList.toggle('hide',on||!$('acts').children.length)}
+async function loadCard(){
+  try{const r=await fetch(`${API}/card/${encodeURIComponent(ID)}?t=${Date.now()}`);const j=await r.json();claimed=!!j.claimed;
+    if(j.data&&claimed){render(j.data);setEmpty(false)}
+    else{render({ad:'Yeni kart',sahe:'',haqqinda:'',reng:'#c8a45c',status:'Aktiv deyil'});setEmpty(true)}
+  }catch(e){$('ad').textContent='Bağlantı xətası';$('role').textContent='İnterneti yoxla və səhifəni yenilə'}
+}
+const est=(t,c='')=>{$('est').textContent=t;$('est').className=c};
+function openEditor(){
+  const d=claimed?D:{};
+  EF.forEach(k=>$('e_'+k).value=d[k]||'');$('e_reng').value=d.reng||'#c8a45c';
+  $('e_xid').value=(d.xidmetler||[]).join('\n');
+  $('e_stat').value=(d.statistika||[]).map(s=>`${s.reqem} | ${s.ad}`).join('\n');
+  $('e_sosial').value=(d.sosial||[]).map(s=>`${s.ad} | ${s.url}`).join('\n');
+  eFoto=d.foto||'';showAv();eWorks=(d.isler||[]).map(w=>({...w}));drawW();
+  $('e_np').value=$('e_np2').value='';
+  $('edh').textContent=claimed?'Kartı redaktə et':'Kartını aktivləşdir';
+  $('eds').textContent=claimed?'Dəyişiklikləri et və yadda saxla.':'Məlumatlarını yaz və sonda özünə gizli kod təyin et. Bundan sonra kartı yalnız bu kodla dəyişmək olacaq.';
+  $('kleg').textContent=claimed?'Kodu dəyiş (istəyə bağlı)':'Gizli kod təyin et';
+  $('khint').textContent=claimed?'Köhnə kodu saxlamaq istəyirsənsə, boş burax.':'Bu kodu unutma! Kartı dəyişmək üçün lazım olacaq.';
+  est('');$('ed').classList.add('on');$('ebar').classList.remove('hide');document.body.style.overflow='hidden';$('ed').scrollTop=0;
+}
+function closeEditor(){$('ed').classList.remove('on');$('ebar').classList.add('hide');document.body.style.overflow=''}
+function showAv(){const a=$('eav');a.style.backgroundImage=eFoto?`url("${eFoto}")`:'';a.textContent=eFoto?'':'Şəkil yoxdur'}
+function drawW(){const l=$('ewl');l.innerHTML='';eWorks.forEach((w,i)=>{const r=document.createElement('div');r.className='wi';const im=document.createElement('img');im.src=w.sekil;im.alt='';const c=document.createElement('div');const t=document.createElement('input');t.placeholder='Başlıq';t.maxLength=80;t.value=w.basliq||'';t.oninput=()=>w.basliq=t.value;const k=document.createElement('input');k.placeholder='Link (Instagram, YouTube…)';k.type='url';k.value=w.link||'';k.oninput=()=>w.link=k.value;const x=document.createElement('button');x.type='button';x.className='dl';x.textContent='Sil';x.onclick=()=>{eWorks.splice(i,1);drawW()};c.append(t,k,x);r.append(im,c);l.append(r)})}
+function shrink(file,max){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const sc=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok(cv.toDataURL('image/jpeg',.84))};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+$('efoto').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{eFoto=await shrink(f,1200);showAv()}catch(_){est('Bu şəkli açmaq olmadı','er')}e.target.value=''};
+$('ewadd').onchange=async e=>{for(const f of e.target.files){if(eWorks.length>=12){est('Ən çox 12 iş əlavə etmək olar','er');break}try{eWorks.push({sekil:await shrink(f,1200),basliq:'',link:''})}catch(_){}}e.target.value='';drawW()};
+$('edx').onclick=closeEditor;
+const lines=v=>v.split('\n').map(s=>s.trim()).filter(Boolean);
+$('esv').onclick=async()=>{
+  const np=$('e_np').value.trim(),np2=$('e_np2').value.trim();
+  if(!claimed&&!np){est('Gizli kod təyin et (4–8 rəqəm).','er');$('e_np').focus();return}
+  if(np&&!/^\d{4,8}$/.test(np)){est('Kod 4–8 rəqəmdən ibarət olmalıdır.','er');$('e_np').focus();return}
+  if(np!==np2){est('Kodlar eyni deyil.','er');$('e_np2').focus();return}
+  if(!$('e_ad').value.trim()){est('Adını yaz.','er');$('e_ad').focus();return}
+  const data={};EF.forEach(k=>data[k]=$('e_'+k).value.trim());data.reng=$('e_reng').value;
+  data.xidmetler=lines($('e_xid').value);
+  data.statistika=lines($('e_stat').value).map(s=>s.split('|')).map(p=>({reqem:p[0].trim(),ad:(p[1]||'').trim()})).slice(0,3);
+  data.sosial=lines($('e_sosial').value).map(s=>s.split('|')).filter(p=>p[1]).map(p=>({ad:p[0].trim(),url:p.slice(1).join('|').trim()}));
+  data.foto=eFoto;data.isler=eWorks.map(w=>({sekil:w.sekil,basliq:(w.basliq||'').trim(),link:(w.link||'').trim()}));
+  $('esv').disabled=true;est('Yadda saxlanılır…');
+  try{const r=await fetch(`${API}/card/${encodeURIComponent(ID)}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:PIN,newPin:np||undefined,data})});const j=await r.json();
+    if(!r.ok)throw j.error||'Xəta';
+    if(np)PIN=np;claimed=true;render(j.data);setEmpty(false);est('Yadda saxlandı ✓','ok');setTimeout(()=>{closeEditor();toast('Kart yeniləndi')},700);
+  }catch(e){est(String(e),'er')}
+  $('esv').disabled=false;
+};
+function askPin(){$('pin').value='';$('per').textContent='';$('pd').showModal();setTimeout(()=>$('pin').focus(),50)}
+$('pcl').onclick=()=>$('pd').close();
+$('pf2').onsubmit=async e=>{e.preventDefault();const p=$('pin').value.trim();if(!/^\d{4,8}$/.test(p)){$('per').textContent='Kod 4–8 rəqəmdir';return}
+  $('pok').disabled=true;
+  try{const r=await fetch(`${API}/card/${encodeURIComponent(ID)}/verify`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:p})});const j=await r.json();
+    if(j.ok){PIN=p;$('pd').close();openEditor()}else{$('per').textContent=j.error||'Kod yanlışdır';$('pin').value='';$('pin').focus()}
+  }catch(_){$('per').textContent='Bağlantı xətası'}
+  $('pok').disabled=false};
+const startEdit=()=>{if(!claimed)openEditor();else if(PIN)openEditor();else askPin()};
+$('edb').onclick=startEdit;$('act0').onclick=startEdit;
+loadCard();
 }
 </script>
 </body>
