@@ -345,7 +345,7 @@ const copy=async()=>{try{await navigator.clipboard.writeText(URL0);toast('Link k
 $('cp').onclick=copy;
 $('shr').onclick=async()=>{if(navigator.share){try{await navigator.share({title:D.ad,text:D.sahe,url:URL0})}catch(e){}}else copy()};
 
-const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:8787':'__API__';
+const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:8787':'https://vizit-api.vizit-api.workers.dev';
 const ID=(OKID||'esas').toLowerCase();
 let claimed=false,PIN='',eFoto=null,eWorks=[];
 const EF=['ad','sahe','sirket','seher','haqqinda','status','telefon','whatsapp','wa_mesaj','email','instagram','tiktok','portfolio','portfolio_ad','sayt','sayt_ad'];

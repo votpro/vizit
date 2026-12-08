@@ -7,4 +7,4 @@ ALLOWED_ORIGINS = "https://votpro.github.io"
 
 [[kv_namespaces]]
 binding = "KV"
-id = "REPLACE_WITH_KV_ID"
+id = "d9464a4c700340b49407ed8b93b221a2"
