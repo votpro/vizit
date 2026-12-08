@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Vizit kartı: redaktə</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#e63946;--bg:#0f1115;--card:#181b21;--ink:#f3f4f6;--mut:#9aa3ae;--line:#2c313a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif}
+.wrap{max-width:620px;margin:0 auto;padding:24px 16px 120px}
+h1{font:800 28px/1.1 Montserrat,sans-serif;margin:0 0 6px}
+h2{font:700 17px Montserrat,sans-serif;margin:0 0 12px}
+p.m{color:var(--mut);margin:0 0 20px;font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 5px}
+label:first-of-type{margin-top:0}
+input,textarea{width:100%;font:16px "Noto Sans",sans-serif;color:var(--ink);background:#0f1115;border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px}
+input[type=color]{padding:4px;width:80px}
+input[type=file]{padding:8px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--ac);border-color:transparent}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}
+.row{display:flex;gap:12px;align-items:center}
+.av{width:84px;height:84px;border-radius:50%;background:#0f1115 center/cover;border:2px solid var(--ac);flex:none}
+.wk{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.wk:first-child{border-top:0}
+.wk img{width:72px;height:90px;object-fit:cover;border-radius:8px;background:#0f1115}
+.wk input{margin-bottom:6px}
+button{font:700 15px Montserrat,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:0;cursor:pointer}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.del{background:transparent;color:#ff8a8a;border:1px solid #5a2a2a;min-height:36px;font-size:13px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgb(15 17 21/.95);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:620px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.save{background:var(--ac);color:#fff;flex:1}
+#st{font-size:14px;margin:0 0 8px;max-width:620px;margin-inline:auto;color:var(--mut)}
+#st.ok{color:#7ee2a8}#st.er{color:#ff8a8a}
+a{color:var(--ac)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin-top:8px}
+.chk input{width:20px;min-height:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Vizit kartını redaktə et</h1>
+<p class="m">Məlumatları doldur və <b>Yadda saxla</b> düyməsini bas. Dəyişikliklər 1–2 dəqiqəyə kartda görünəcək. <a id="view" href="./" target="_blank" rel="noopener">Kartı aç</a></p>
+
+<div class="box">
+<h2>GitHub açarı</h2>
+<label for="tok">Token</label>
+<input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
+<div class="hint">Yalnız bu repo üçün yaradılmış "fine-grained" token. Necə yaradılacağı aşağıda yazılıb.</div>
+<label class="chk"><input type="checkbox" id="rem"> Bu cihazda yadda saxla</label>
+</div>
+
+<div class="box">
+<h2>Əsas məlumat</h2>
+<div class="row"><div class="av" id="av"></div><div style="flex:1"><label for="foto">Profil şəkli</label><input id="foto" type="file" accept="image/*"></div></div>
+<label for="ad">Ad, soyad</label><input id="ad">
+<label for="sahe">Sahə / vəzifə</label><input id="sahe">
+<label for="haqqinda">Qısa təqdimat</label><textarea id="haqqinda"></textarea>
+<label for="reng">Əsas rəng</label><input id="reng" type="color">
+</div>
+
+<div class="box">
+<h2>Əlaqə</h2>
+<label for="telefon">Telefon</label><input id="telefon" inputmode="tel" placeholder="+994 50 000 00 00">
+<label for="whatsapp">WhatsApp nömrəsi</label><input id="whatsapp" inputmode="tel" placeholder="+994 50 000 00 00">
+<label for="email">E-poçt</label><input id="email" type="email">
+<label for="instagram">Instagram</label><input id="instagram" placeholder="istifadəçi adı və ya link">
+</div>
+
+<div class="box">
+<h2>Portfolio</h2>
+<label for="portfolio">Portfolio linki</label><input id="portfolio" type="url" placeholder="https://…">
+<label for="portfolio_ad">Düymənin yazısı</label><input id="portfolio_ad">
+<label for="xidmetler">Xidmətlər</label><textarea id="xidmetler"></textarea>
+<div class="hint">Hər sətirə bir xidmət.</div>
+<label for="sosial">Digər sosial şəbəkələr</label><textarea id="sosial" placeholder="TikTok | https://tiktok.com/@…"></textarea>
+<div class="hint">Hər sətirdə: Ad | link</div>
+</div>
+
+<div class="box">
+<h2>İşlərim</h2>
+<div id="wl"></div>
+<label for="wadd">Yeni iş əlavə et (şəkil seç)</label><input id="wadd" type="file" accept="image/*" multiple>
+</div>
+
+<details class="box"><summary><b>Token necə yaradılır?</b></summary>
+<ol style="padding-left:20px;font-size:14px">
+<li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> səhifəsini aç.</li>
+<li><b>Token name:</b> vizit. <b>Expiration:</b> istədiyin müddət.</li>
+<li><b>Repository access:</b> "Only select repositories" → <b>vizit</b>.</li>
+<li><b>Permissions → Contents:</b> "Read and write".</li>
+<li><b>Generate token</b> bas, tokeni kopyala və yuxarıdakı xanaya yapışdır.</li>
+</ol></details>
+</div>
+
+<div class="bar"><p id="st"></p><div class="in"><button class="save" id="save">Yadda saxla</button></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const parts=location.pathname.split('/').filter(Boolean);
+const OWNER=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'votpro';
+const REPO=location.hostname.endsWith('.github.io')&&parts[0]&&!parts[0].endsWith('.html')?parts[0]:'vizit';
+const API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+let D={},sha=null,newFoto=null,works=[];
+const F=['ad','sahe','haqqinda','reng','telefon','whatsapp','email','instagram','portfolio','portfolio_ad'];
+const st=(t,c='')=>{$('st').textContent=t;$('st').className=c};
+try{const t=localStorage.getItem('vz_tok');if(t){$('tok').value=t;$('rem').checked=true}}catch(e){}
+const hdr=()=>{const h={Accept:'application/vnd.github+json'};const t=$('tok').value.trim();if(t)h.Authorization='Bearer '+t;return h};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(r)};
+const imgUrl=p=>p?(p.startsWith('data:')||/^https?:/.test(p)?p:`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/${p}`):'';
+function fill(){
+  F.forEach(k=>$(k).value=D[k]||'');if(!D.reng)$('reng').value='#e63946';
+  $('xidmetler').value=(D.xidmetler||[]).join('\n');
+  $('sosial').value=(D.sosial||[]).map(s=>`${s.ad} | ${s.url}`).join('\n');
+  $('av').style.backgroundImage=D.foto?`url("${imgUrl(D.foto)}")`:'';
+  works=(D.isler||[]).map(w=>({...w}));drawWorks();
+}
+function drawWorks(){
+  const wl=$('wl');wl.innerHTML='';
+  works.forEach((w,i)=>{
+    const r=document.createElement('div');r.className='wk';
+    const im=document.createElement('img');im.src=w.data||imgUrl(w.sekil);im.alt='';
+    const c=document.createElement('div');
+    const t=document.createElement('input');t.placeholder='Başlıq';t.value=w.basliq||'';t.oninput=()=>w.basliq=t.value;
+    const l=document.createElement('input');l.placeholder='Link (istəyə bağlı)';l.type='url';l.value=w.link||'';l.oninput=()=>w.link=l.value;
+    const d=document.createElement('button');d.className='del';d.type='button';d.textContent='Sil';d.onclick=()=>{works.splice(i,1);drawWorks()};
+    c.append(t,l,d);r.append(im,c);wl.append(r);
+  });
+}
+function shrink(file,max){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok(cv.toDataURL('image/jpeg',.85))};im.onerror=no;im.src=u})}
+$('foto').onchange=async e=>{const f=e.target.files[0];if(!f)return;newFoto=await shrink(f,800);$('av').style.backgroundImage=`url("${newFoto}")`};
+$('wadd').onchange=async e=>{for(const f of e.target.files){works.push({data:await shrink(f,1400),basliq:'',link:''})}e.target.value='';drawWorks()};
+async function load(){
+  st('Məlumat yüklənir…');
+  try{const r=await fetch(API+'data.json?t='+Date.now(),{headers:hdr()});if(!r.ok)throw r.status;const j=await r.json();sha=j.sha;D=JSON.parse(b64d(j.content));fill();st('')}
+  catch(e){st('Məlumatı yükləmək olmadı ('+e+'). Tokeni yoxla.','er')}
+}
+async function put(path,content,msg,s){const r=await fetch(API+path,{method:'PUT',headers:{...hdr(),'Content-Type':'application/json'},body:JSON.stringify({message:msg,content,...(s?{sha:s}:{})})});if(!r.ok){const t=await r.json().catch(()=>({}));throw (r.status===401||r.status===403?'Token yanlışdır və ya icazəsi yoxdur':t.message||r.status)}return r.json()}
+$('save').onclick=async()=>{
+  if(!$('tok').value.trim()){st('Əvvəlcə GitHub tokenini daxil et.','er');$('tok').focus();return}
+  try{localStorage[$('rem').checked?'setItem':'removeItem']('vz_tok',$('tok').value.trim())}catch(e){}
+  $('save').disabled=true;
+  try{
+    const N={...D};F.forEach(k=>N[k]=$(k).value.trim());
+    N.xidmetler=$('xidmetler').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    N.sosial=$('sosial').value.split('\n').map(s=>s.split('|')).filter(p=>p[1]).map(p=>({ad:p[0].trim(),url:p.slice(1).join('|').trim()}));
+    const ts=Date.now();
+    if(newFoto){st('Profil şəkli yüklənir…');const p=`img/foto-${ts}.jpg`;await put(p,newFoto.split(',')[1],'Profil şəkli');N.foto=p;newFoto=null}
+    const out=[];let k=0;
+    for(const w of works){if(w.data){k++;st(`İş şəkli yüklənir (${k})…`);const p=`img/is-${ts}-${k}.jpg`;await put(p,w.data.split(',')[1],'İş şəkli');w.sekil=p;delete w.data}out.push({sekil:w.sekil,basliq:(w.basliq||'').trim(),link:(w.link||'').trim()})}
+    N.isler=out;
+    st('Yadda saxlanılır…');
+    const cur=await fetch(API+'data.json?t='+ts,{headers:hdr()}).then(r=>r.json());
+    const res=await put('data.json',b64e(JSON.stringify(N,null,2)),'Vizit kartı yeniləndi',cur.sha);
+    sha=res.content.sha;D=N;fill();
+    st('Yadda saxlandı ✓ 1–2 dəqiqəyə kartda görünəcək.','ok');
+  }catch(e){st('Xəta: '+e,'er')}
+  $('save').disabled=false;
+};
+load();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vizit kartı</title>
+<meta name="theme-color" content="#0f1115">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#e63946;--bg:#0f1115;--card:#181b21;--ink:#f3f4f6;--mut:#9aa3ae;--line:#262a32}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px calc(40px + env(safe-area-inset-bottom))}
+.hero{position:relative;padding:calc(48px + env(safe-area-inset-top)) 18px 26px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -20% 30%;background:radial-gradient(closest-side,var(--ac),transparent);opacity:.35;filter:blur(20px);z-index:-1}
+.ph{width:132px;height:132px;border-radius:50%;margin:0 auto 18px;background:var(--card) center/cover;border:3px solid var(--ac);box-shadow:0 12px 40px rgb(0 0 0/.5);display:grid;place-items:center;font:800 44px Montserrat,sans-serif;color:var(--mut)}
+h1{font:800 clamp(28px,8vw,38px)/1.08 Montserrat,sans-serif;margin:0 0 6px;text-wrap:balance}
+.sahe{color:var(--ac);font:700 15px/1.3 Montserrat,sans-serif;margin:0 0 12px}
+.hq{color:var(--mut);margin:0 auto;max-width:40ch}
+.btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 12px}
+.b{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:12px;font-weight:600}
+.b svg{width:24px;height:24px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:16px;font:700 16px Montserrat,sans-serif;text-decoration:none;margin-top:10px;border:0;width:100%;cursor:pointer}
+.pri{background:var(--ac);color:#fff}
+.sec{background:transparent;color:var(--ink);border:2px solid var(--ac)}
+h2{font:700 18px Montserrat,sans-serif;margin:34px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.w{display:block;border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+.w img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.w span{display:block;padding:8px 10px;font-size:13px;font-weight:600}
+.soc{display:flex;flex-wrap:wrap;gap:8px}
+.soc a{padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
+.b:focus-visible,.big:focus-visible,.w:focus-visible,.soc a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.hide{display:none!important}
+@media(prefers-reduced-motion:no-preference){.hero>*{animation:up .6s both}.hero>*:nth-child(2){animation-delay:.06s}.hero>*:nth-child(3){animation-delay:.12s}.hero>*:nth-child(4){animation-delay:.18s}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="ph" id="ph"></div>
+<h1 id="ad">Yüklənir…</h1>
+<p class="sahe" id="sahe"></p>
+<p class="hq" id="hq"></p>
+</header>
+<main class="wrap">
+<nav class="btns" id="btns"></nav>
+<a class="big pri hide" id="pf" target="_blank" rel="noopener"></a>
+<a class="big sec" id="vcf" href="#">Kontaktı yadda saxla</a>
+<section id="xs"><h2>Xidmətlər</h2><div class="chips" id="xid"></div></section>
+<section id="is"><h2>İşlərim</h2><div class="works" id="works"></div></section>
+<section id="ss"><h2>Sosial şəbəkələr</h2><div class="soc" id="soc"></div></section>
+<footer id="ft"></footer>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^(https?:|tel:|mailto:|img\/)/i.test(u||'')?u:'';
+const I={tel:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+wa:'<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/>',
+em:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
+ig:'<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>'};
+const digits=s=>String(s||'').replace(/[^\d+]/g,'');
+fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  document.documentElement.style.setProperty('--ac',d.reng||'#e63946');
+  document.title=d.ad||'Vizit kartı';
+  $('ad').textContent=d.ad||'';$('sahe').textContent=d.sahe||'';$('hq').textContent=d.haqqinda||'';
+  const f=safe(d.foto);
+  if(f)$('ph').style.backgroundImage=`url("${f}")`;else $('ph').textContent=(d.ad||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  const ig=(d.instagram||'').replace(/^@/,'');
+  const igUrl=ig?(/^https?:/.test(ig)?ig:'https://instagram.com/'+ig):'';
+  const B=[[d.telefon&&'tel:'+digits(d.telefon),'Zəng','tel'],[d.whatsapp&&'https://wa.me/'+digits(d.whatsapp).replace('+',''),'WhatsApp','wa'],[d.email&&'mailto:'+d.email,'E-poçt','em'],[igUrl,'Instagram','ig']].filter(b=>b[0]);
+  $('btns').innerHTML=B.map(b=>`<a class="b" href="${esc(b[0])}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">${I[b[2]]}</svg>${b[1]}</a>`).join('');
+  $('btns').style.gridTemplateColumns=`repeat(${Math.max(B.length,1)},minmax(0,1fr))`;
+  if(!B.length)$('btns').classList.add('hide');
+  if(safe(d.portfolio)){$('pf').href=d.portfolio;$('pf').textContent=d.portfolio_ad||'Portfolionu gör';$('pf').classList.remove('hide')}
+  const X=(d.xidmetler||[]).filter(Boolean);$('xid').innerHTML=X.map(x=>`<span>${esc(x)}</span>`).join('');$('xs').classList.toggle('hide',!X.length);
+  const W=(d.isler||[]).filter(w=>safe(w.sekil));
+  $('works').innerHTML=W.map(w=>{const l=safe(w.link);return`<${l?'a':'div'} class="w"${l?` href="${esc(l)}" target="_blank" rel="noopener"`:''}><img src="${esc(w.sekil)}" alt="${esc(w.basliq)}" loading="lazy">${w.basliq?`<span>${esc(w.basliq)}</span>`:''}</${l?'a':'div'}>`}).join('');
+  $('is').classList.toggle('hide',!W.length);
+  const S=(d.sosial||[]).filter(s=>safe(s.url));$('soc').innerHTML=S.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.ad||s.url)}</a>`).join('');$('ss').classList.toggle('hide',!S.length);
+  $('ft').textContent='© '+new Date().getFullYear()+' '+(d.ad||'');
+  const v=['BEGIN:VCARD','VERSION:3.0','FN:'+(d.ad||''),'N:'+(d.ad||'').split(' ').reverse().join(';')+';;;',d.sahe&&'TITLE:'+d.sahe,d.telefon&&'TEL;TYPE=CELL:'+digits(d.telefon),d.email&&'EMAIL:'+d.email,d.portfolio&&'URL:'+d.portfolio,'URL:'+location.href.split('?')[0],'END:VCARD'].filter(Boolean).join('\r\n');
+  const a=$('vcf');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download=(d.ad||'kontakt').replace(/\s+/g,'_')+'.vcf';
+}).catch(()=>{$('ad').textContent='Məlumat yüklənmədi'});
+}
+</script>
+</body>
+</html>
