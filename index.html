@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vizit kartı</title>
-<meta name="theme-color" content="#0b0c10">
+<meta name="theme-color" content="#060608">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ac:#e63946;--bg:#0b0c10;--s1:#14161c;--s2:#1b1e26;--ink:#f5f6f8;--mut:#9ba3af;--line:rgb(255 255 255/.08);--r:22px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -97,6 +97,61 @@ dialog::backdrop{background:rgb(0 0 0/.75);backdrop-filter:blur(6px)}
 :focus-visible{outline:3px solid var(--ac);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.cover{animation:zoom 1.4s cubic-bezier(.2,.7,.2,1) both}.id>*,.acts,.about{animation:up .7s cubic-bezier(.2,.7,.2,1) both}.id>*:nth-child(2){animation-delay:.08s}.id>*:nth-child(3){animation-delay:.14s}.acts{animation-delay:.2s}.about{animation-delay:.26s}@keyframes zoom{from{transform:scale(1.14)}}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
 @media(min-width:520px){.app{margin-top:24px;border-radius:32px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 40px 80px -30px rgb(0 0 0/.8)}body{background:radial-gradient(60% 50% at 50% 0%,color-mix(in srgb,var(--ac) 18%,var(--bg)),var(--bg))}}
+
+/* ---- LUX layer: black, champagne gold, serif display ---- */
+:root{--ac:#c8a45c;--bg:#060608;--s1:#0e0e12;--s2:#16161b;--ink:#f4efe6;--mut:#a39d92;
+--g1:color-mix(in srgb,var(--ac) 45%,#fff);--g2:var(--ac);--g3:color-mix(in srgb,var(--ac) 55%,#000);
+--gold:linear-gradient(135deg,var(--g1) 0%,var(--g2) 45%,var(--g3) 100%);
+--hair:color-mix(in srgb,var(--ac) 26%,transparent);--line:color-mix(in srgb,var(--ac) 16%,transparent)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero{height:min(80vh,660px)}
+.hero::after{background:linear-gradient(180deg,rgb(6 6 8/.55) 0%,transparent 20%,transparent 42%,rgb(6 6 8/.88) 74%,var(--bg) 100%)}
+.cover{filter:saturate(.9) contrast(1.05)}
+.cover.none{background:radial-gradient(90% 60% at 50% 0%,color-mix(in srgb,var(--ac) 35%,transparent),transparent 70%),var(--s1)}
+.ini{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:150px;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.5}
+.pill,.ib{background:rgb(6 6 8/.45);border-color:var(--hair)}
+.pill{letter-spacing:.02em}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(44px,13vw,60px);line-height:.98;letter-spacing:-.01em;margin-bottom:14px}
+h1 #ad{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:15.5px;color:#e9e3d8;letter-spacing:.01em}
+.role b{color:var(--g1)}
+.orn{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--ac)}
+.orn::before,.orn::after{content:"";height:1px;flex:0 0 46px;background:linear-gradient(90deg,transparent,var(--ac))}
+.orn::after{background:linear-gradient(90deg,var(--ac),transparent)}
+.orn i{width:6px;height:6px;transform:rotate(45deg);background:var(--ac)}
+.act{background:linear-gradient(180deg,rgb(255 255 255/.045),rgb(255 255 255/.01));border-color:var(--hair);color:var(--mut);border-radius:20px}
+.act svg{color:var(--g1)}
+.about{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;line-height:1.4;color:#ece6db;font-style:italic}
+.stats{background:linear-gradient(180deg,rgb(255 255 255/.04),rgb(255 255 255/.01));border-color:var(--hair)}
+.stat b{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:36px;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat+.stat{border-color:var(--line)}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:30px;margin-top:44px}
+h2::before{content:"";display:none}
+h2 small{color:var(--ac)}
+.feat{background:linear-gradient(var(--s1),var(--s1)) padding-box,var(--gold) border-box;border:1px solid transparent;color:var(--ink);box-shadow:0 20px 50px -25px color-mix(in srgb,var(--ac) 60%,transparent)}
+.feat .fi{background:var(--gold);color:#120f08}
+.feat .fi svg{stroke:#120f08}
+.feat b{font-family:"Cormorant Garamond",serif;font-size:23px;font-weight:600}
+.feat span{color:var(--mut);opacity:1}
+.feat .ar{stroke:var(--ac)}
+.feat.site{background:linear-gradient(180deg,rgb(255 255 255/.04),rgb(255 255 255/.01));border:1px solid var(--hair)}
+.feat.site .fi{background:transparent;border:1px solid var(--hair);color:var(--g1)}
+.feat.site .fi svg{stroke:currentColor}
+.wk{border-color:var(--hair);border-radius:24px}
+.wk .cap{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;padding:60px 18px 16px;background:linear-gradient(transparent,rgb(6 6 8/.92))}
+.wk .cap small{font-family:Inter,sans-serif;color:var(--g1);opacity:1;letter-spacing:.02em}
+.svc,.lk{background:linear-gradient(180deg,rgb(255 255 255/.04),rgb(255 255 255/.01));border-color:var(--hair)}
+.svc div+div{border-color:var(--line)}
+.svc i{background:var(--gold);width:8px;height:8px;border-radius:1px}
+.lk .li{background:transparent;border:1px solid var(--hair);color:var(--g1);font-family:"Cormorant Garamond",serif;font-size:18px}
+.save{background:var(--gold);color:#140f06;box-shadow:0 14px 40px -12px color-mix(in srgb,var(--ac) 70%,transparent),inset 0 1px 0 rgb(255 255 255/.5)}
+.sq{background:rgb(14 14 18/.9);border-color:var(--hair);color:var(--g1)}
+.bar{background:linear-gradient(transparent,var(--bg) 40%)}
+.qrbox{border-color:var(--hair)}
+.qrbox h3{font-family:"Cormorant Garamond",serif;font-size:28px}
+.toast{background:var(--gold);color:#140f06}
+footer{font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.04em}
+@media(min-width:520px){.app{box-shadow:0 0 0 1px var(--hair),0 50px 100px -40px rgb(0 0 0/.9)}body{background:radial-gradient(60% 50% at 50% 0%,color-mix(in srgb,var(--ac) 12%,var(--bg)),var(--bg))}}
 </style>
 </head>
 <body>
@@ -107,6 +162,7 @@ dialog::backdrop{background:rgb(0 0 0/.75);backdrop-filter:blur(6px)}
   <button class="ib" id="shr" aria-label="Paylaş"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"/></svg></button></div>
   <div class="id">
     <h1><span id="ad">Yüklənir…</span><svg class="badge" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--ac)" d="M12 1l2.6 2.2 3.4-.4.9 3.3 3 1.7-1.2 3.2 1.2 3.2-3 1.7-.9 3.3-3.4-.4L12 23l-2.6-2.2-3.4.4-.9-3.3-3-1.7L3.3 13 2.1 9.8l3-1.7.9-3.3 3.4.4z"/><path d="m8 12.3 2.6 2.6L16.2 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+    <div class="orn"><i></i></div>
     <p class="role" id="role"></p>
     <div class="loc hide" id="loc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span></span></div>
   </div>
@@ -141,7 +197,9 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^(https?:|tel:|mailto:|img\/)/i.test(u||'')?u:'';
 const digits=s=>String(s||'').replace(/[^\d+]/g,'');
-const URL0=location.href.split(/[?#]/)[0];
+const CID=(new URLSearchParams(location.search).get('id')||'').trim();
+const OKID=/^[a-z0-9-]{1,30}$/i.test(CID)?CID:'';
+const URL0=location.href.split(/[?#]/)[0]+(OKID?'?id='+OKID:'');
 const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const I={tel:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
 wa:'<path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>',
@@ -150,7 +208,7 @@ ig:'<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="1
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
 let D={};
 function render(d){
-  D=d;const r=document.documentElement;r.style.setProperty('--ac',d.reng||'#e63946');
+  D=d;const r=document.documentElement;r.style.setProperty('--ac',d.reng||'#c8a45c');
   document.title=(d.ad||'Vizit kartı')+(d.sahe?' · '+d.sahe:'');
   $('ad').textContent=d.ad||'';
   $('role').innerHTML=esc(d.sahe||'')+(d.sirket?` · <b>${esc(d.sirket)}</b>`:'');
@@ -188,7 +246,7 @@ $('qc').onclick=()=>$('qd').close();$('qd').addEventListener('click',e=>{if(e.ta
 const copy=async()=>{try{await navigator.clipboard.writeText(URL0);toast('Link kopyalandı')}catch(e){toast(URL0)}};
 $('cp').onclick=copy;
 $('shr').onclick=async()=>{if(navigator.share){try{await navigator.share({title:D.ad,text:D.sahe,url:URL0})}catch(e){}}else copy()};
-fetch('data.json?t='+Date.now()).then(r=>r.json()).then(render).catch(()=>{$('ad').textContent='Məlumat yüklənmədi'});
+fetch((OKID?'p/'+OKID+'.json':'data.json')+'?t='+Date.now()).then(r=>{if(!r.ok)throw r.status;return r}).then(r=>r.json()).then(render).catch(()=>{$('ad').textContent='Məlumat yüklənmədi'});
 }
 </script>
 </body>
