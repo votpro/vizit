@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>if(new URLSearchParams(location.search).get('id'))location.replace('kart.html'+location.search)</script>
+<script>if(new URLSearchParams(location.search).get('id'))location.replace('kart.html'+location.search+location.hash)</script>
 <title>Tamerlan Nəsrullayev · VOT Agency</title>
 <meta name="description" content="VOT Agency-nin qurucusu, İT biznes analitik və marketoloq. AI, sayt, CRM, video və SMM.">
 <meta name="theme-color" content="#5b2ee5">
@@ -98,6 +98,13 @@ h3.sub{font-size:23px;font-weight:700;margin-top:56px;line-height:1.3}h2+h3.sub{
 .cl{margin-top:14px;color:var(--mut);font-size:18px;line-height:1.75}
 .su{margin-top:32px;background:var(--ink);color:#fff;border-radius:24px;padding:26px 22px}.su h3{font:400 34px/1.15 Anton,sans-serif;text-transform:uppercase}.su p{margin-top:10px;color:#dcd6ea}
 
+/* yeni kart */
+.act ol{margin:22px 0 26px;padding-left:22px;list-style:decimal;font-size:18px;line-height:1.9}.act .b{width:100%;max-width:420px}
+.bos .hero{height:calc(100px + 26vw);min-height:0}.bos .har,.bos .intro,.bos .st{display:none!important}.bos .top{justify-content:flex-end}.bos .act{padding-block:44px 80px}@media(min-width:760px){.bos .hero{height:calc(90px + min(26vw,50svh))}}
+.bos main,.bos .con,.bos .cta,.bos footer,.bos .bar{display:none}
+.har{position:absolute;z-index:1;left:0;right:0;top:calc(max(66px,env(safe-area-inset-top) + 58px) + 26vw);text-align:center;font:400 min(74vw,46svh)/1.1 Anton,Impact,sans-serif;color:#0002;text-transform:uppercase}
+.wait body{visibility:hidden}
+
 /* redaktə */
 #ed{position:fixed;inset:0;z-index:50;background:var(--pap);overflow-y:auto;overscroll-behavior:contain;padding-bottom:150px}
 #ed[hidden]{display:none}
@@ -166,23 +173,25 @@ dialog .b{width:100%;margin-top:8px}
   <div class="top"><span class="st"><i></i><span data-t="status">İşdə</span></span>
     <button class="ib" id="edb" aria-label="Redaktə et"></button><button class="ib" id="qrb" aria-label="QR kodu göstər"></button><button class="ib" id="shr" aria-label="Paylaş"></button></div>
   <h1 class="nm" id="nm"><b data-t="ad">Tamerlan</b></h1>
+  <div class="har" id="har" hidden aria-hidden="true"></div>
   <img class="ph" id="ph" src="img/tamerlan.webp" width="1040" height="1600" alt="Tamerlan Nəsrullayev" fetchpriority="high">
   <div class="intro"><p><strong data-t="soyad">Nəsrullayev</strong><span data-t="rol">VOT Agency-nin qurucusu. Marketoloq, İT biznes analitik, full-stack developer.</span></p>
     <div class="cta"><a class="b w1 vcf" href="#">Kontaktı saxla</a><a class="b w2 wa" target="_blank" rel="noopener">WhatsApp</a></div></div>
 </header>
+<section class="w act" id="act" hidden><p class="lead">Bu kart hələ aktiv deyil. Kart sizindirsə, məlumatlarınızı yazın və özünüzə kod qoyun.</p><ol><li>4–8 rəqəmli kod qoyun</li><li>Adınızı, nömrənizi və şəklinizi yazın</li><li>Yadda saxlayın, kart hazırdır</li></ol><button class="b w2" id="actb">Kartı aktivləşdir</button></section>
 <nav class="con" aria-label="Əlaqə"><ul class="w" id="con" style="padding:0"></ul></nav>
 <main>
-<section class="w"><div class="two"><p class="lead" data-t="bas"></p><div class="body" id="haq"></div></div><div class="num" id="reqem"></div></section>
-<section class="w" style="padding-top:0"><h2 data-t="h_bac"></h2><ul class="stk" id="bac"></ul></section>
-<section class="sys"><div class="w"><h2 data-t="h_sis"></h2><ul class="sl" id="sis"></ul></div></section>
-<section class="vid"><div class="w"><h2 data-t="h_vid"></h2><p class="cl" data-t="vid_metn"></p></div><div class="rail" id="vid"></div><div class="w"><a class="more" id="hamisi" target="_blank" rel="noopener">Bütün videolar</a></div></section>
-<section class="vot"><div class="w"><h2 data-t="h_vot"></h2><p class="lead" data-t="vot_metn"></p><ul class="svc" id="xid"></ul>
-  <div class="vb"><a class="b w1" id="s1" target="_blank" rel="noopener">Sayta bax</a><a class="b" id="s2" style="background:var(--ink);color:#fff" target="_blank" rel="noopener">VOT Instagram</a></div></div></section>
-<section class="w"><h2 data-t="h_is"></h2><h3 class="sub">Yığdığımız saytlar</h3><div class="st2" id="saytlar"></div>
-  <h3 class="sub">GitHub-da açıq işlərim</h3><div class="st2" id="git"></div>
-  <article class="su"><h3 data-t="su_ad"></h3><p data-t="su_metn"></p></article>
-  <h3 class="sub">Bizimlə işləyən şirkətlər</h3><p class="cl" data-t="musteri"></p></section>
-<section class="path"><div class="w"><h2 data-t="h_yol"></h2><ol class="tl" id="yol"></ol><h3 class="sub">Dillər</h3><p class="cl" data-t="dil"></p></div></section>
+<section class="w" id="z_haq"><div class="two"><p class="lead" data-t="bas"></p><div class="body" id="haq"></div></div><div class="num" id="reqem"></div></section>
+<section class="w" id="z_bac" style="padding-top:0"><h2 data-t="h_bac"></h2><ul class="stk" id="bac"></ul></section>
+<section class="sys" id="z_sis"><div class="w"><h2 data-t="h_sis"></h2><ul class="sl" id="sis"></ul></div></section>
+<section class="vid" id="z_vid"><div class="w"><h2 data-t="h_vid"></h2><p class="cl" data-t="vid_metn"></p></div><div class="rail" id="vid"></div><div class="w"><a class="more" id="hamisi" target="_blank" rel="noopener">Bütün videolar</a></div></section>
+<section class="vot" id="z_vot"><div class="w"><h2 data-t="h_vot"></h2><p class="lead" data-t="vot_metn"></p><ul class="svc" id="xid"></ul>
+  <div class="vb"><a class="b w1" id="s1" target="_blank" rel="noopener">Sayta bax</a><a class="b" id="s2" style="background:var(--ink);color:#fff" target="_blank" rel="noopener"></a></div></div></section>
+<section class="w" id="z_is"><h2 data-t="h_is"></h2><h3 class="sub" data-t="h_saytlar"></h3><div class="st2" id="saytlar"></div>
+  <h3 class="sub" data-t="h_git"></h3><div class="st2" id="git"></div>
+  <article class="su" id="su"><h3 data-t="su_ad"></h3><p data-t="su_metn"></p></article>
+  <h3 class="sub" data-t="h_mus"></h3><p class="cl" data-t="musteri"></p></section>
+<section class="path" id="z_yol"><div class="w"><h2 data-t="h_yol"></h2><ol class="tl" id="yol"></ol><h3 class="sub" id="hd">Dillər</h3><p class="cl" data-t="dil"></p></div></section>
 </main>
 <footer class="end"><div class="w"><h2 data-t="h_son"></h2><p class="lead" data-t="son_metn"></p>
   <div class="cta"><a class="b w2 wa" target="_blank" rel="noopener">WhatsApp-da yaz</a><a class="b w1 vcf" href="#">Kontaktı saxla</a></div>
