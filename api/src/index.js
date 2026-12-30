@@ -3,6 +3,7 @@
 // POST /card/:id/verify    {pin}                -> {ok}
 // PUT  /card/:id           {pin, newPin?, data} -> save (first save claims the card and sets the PIN)
 // GET  /img/:key           -> image bytes
+// PUT  /card/:id/page      {pin, newPin?, page} -> save the whole custom page (free-form JSON)
 // POST /card/:id/reset     header X-Admin-Key   -> clears the PIN (owner rescue)
 
 const ID_RE = /^[a-z0-9-]{1,32}$/i;
@@ -82,6 +83,24 @@ async function sanitize(env, id, d, base) {
   return out;
 }
 
+// Sərbəst səhifə məzmunu: mətn, siyahı və şəkillər (data: şəkillər KV-yə yazılır)
+const MAX_PAGE = 80 * 1024;
+async function cleanPage(env, id, v, base, st = { n: 0, img: 0 }, depth = 0) {
+  if (depth > 4 || ++st.n > 1500) throw new Error('Məlumat çox böyükdür.');
+  if (typeof v === 'string') {
+    if (v.startsWith('data:')) {
+      if (++st.img > 20) throw new Error('Bir dəfəyə ən çox 20 yeni şəkil olar.');
+      const k = await storeImage(env, id, v); if (!k) throw new Error('Şəkil formatı uyğun deyil.');
+      return `${base}/img/${k}`;
+    }
+    return v.slice(0, 3000);
+  }
+  if (Array.isArray(v)) { const o = []; for (const x of v.slice(0, 60)) o.push(await cleanPage(env, id, x, base, st, depth + 1)); return o; }
+  if (v && typeof v === 'object') { const o = {}; for (const k of Object.keys(v).slice(0, 80)) if (/^[a-z][a-z0-9_]{0,24}$/i.test(k)) o[k] = await cleanPage(env, id, v[k], base, st, depth + 1); return o; }
+  return '';
+}
+const pageImgs = (v, id, out = new Set()) => { if (typeof v === 'string') { const k = imgKeyOf(v, id); if (k) out.add(k); } else if (v && typeof v === 'object') Object.values(v).forEach(x => pageImgs(x, id, out)); return out; };
+
 async function dropUnused(env, id, before, after) {
   const keys = p => new Set([p?.foto, ...(p?.isler || []).map(w => w.sekil)].map(u => imgKeyOf(u, id)).filter(Boolean));
   const keep = keys(after);
@@ -105,7 +124,7 @@ export default {
       const rec = await env.KV.get(`card:${id}`, 'json');
 
       if (p.length === 2 && req.method === 'GET') {
-        return json(req, env, rec && rec.pin ? { claimed: true, data: rec.data } : { claimed: false, data: rec?.data || null });
+        return json(req, env, rec && rec.pin ? { claimed: true, data: rec.data || null, page: rec.page || null } : { claimed: false, data: rec?.data || null });
       }
       if (p[2] === 'verify' && req.method === 'POST') {
         if (!rec || !rec.pin) return json(req, env, { ok: true, claimed: false });
@@ -120,6 +139,23 @@ export default {
         await env.KV.delete(`fail:${id}`);
         return json(req, env, { ok: true });
       }
+      if (p[2] === 'page' && req.method === 'PUT') {
+        const body = await req.json();
+        let pin = rec?.pin;
+        if (pin) { const r = await checkPin(env, id, rec, body.pin); if (!r.ok) return json(req, env, { error: r.error }, r.status); }
+        if (body.newPin || !pin) {
+          if (!PIN_RE.test(String(body.newPin || ''))) return json(req, env, { error: 'Kod 4–8 rəqəmdən ibarət olmalıdır.' }, 400);
+          pin = await hashPin(String(body.newPin));
+        }
+        if (!body.page || typeof body.page !== 'object' || Array.isArray(body.page)) return json(req, env, { error: 'Məlumat yoxdur.' }, 400);
+        const page = await cleanPage(env, id, body.page, base);
+        const out = JSON.stringify({ ...rec, pin, page, updated: Date.now() });
+        if (out.length > MAX_PAGE) return json(req, env, { error: 'Mətn çox uzundur.' }, 400);
+        await env.KV.put(`card:${id}`, out);
+        const keep = pageImgs(page, id);
+        for (const k of pageImgs(rec?.page, id)) if (!keep.has(k)) await env.KV.delete(`img:${k}`);
+        return json(req, env, { ok: true, page });
+      }
       if (p.length === 2 && req.method === 'PUT') {
         const body = await req.json();
         let pin = rec?.pin;
@@ -132,7 +168,7 @@ export default {
           pin = await hashPin(String(body.newPin));
         }
         const data = await sanitize(env, id, body.data || {}, base);
-        await env.KV.put(`card:${id}`, JSON.stringify({ pin, data, updated: Date.now() }));
+        await env.KV.put(`card:${id}`, JSON.stringify({ pin, data, page: rec?.page, updated: Date.now() }));
         await dropUnused(env, id, rec?.data, data);
         return json(req, env, { ok: true, data });
       }
